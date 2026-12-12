@@ -126,7 +126,11 @@ async def generate(cid: int, body: Turn, u=Depends(user)):
             yield event(done=True)
         except Exception as exc:
             logging.getLogger("nexa").warning(
-                json.dumps({"event": "generation_failed", "type": type(exc).__name__})
+                json.dumps({
+    "event": "generation_failed",
+    "type": type(exc).__name__,
+    "upstream_status": getattr(getattr(exc, "response", None), "status_code", None),
+})
             )
             yield event(
                 error="Generation failed. Check the backend model, credentials and embedding configuration."
