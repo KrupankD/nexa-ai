@@ -75,16 +75,25 @@ async def stream(model, prompt):
 async def embed(texts):
     import numpy as np
 
+    # Gemini can omit result indexes. One passage per request makes its
+    # association with the returned vector unambiguous.
+    batch_size = 1 if config.PROVIDER == "gemini" else 16
     vectors = []
     async with client() as api:
-        for start in range(0, len(texts), 16):
+        for start in range(0, len(texts), batch_size):
+            batch = texts[start : start + batch_size]
             res = await api.post(
                 "embeddings",
-                json={"model": config.EMBED, "input": texts[start : start + 16]},
+                json={"model": config.EMBED, "input": batch},
             )
             res.raise_for_status()
-            vectors.extend(
-                x["embedding"]
-                for x in sorted(res.json()["data"], key=lambda x: x["index"])
-            )
+            rows = res.json().get("data")
+            if not isinstance(rows, list) or len(rows) != len(batch):
+                raise ValueError("Unexpected number of embeddings returned")
+            if len(batch) > 1:
+                indexes = [row.get("index") for row in rows]
+                if any(type(i) is not int for i in indexes) or set(indexes) != set(range(len(batch))):
+                    raise ValueError("Missing or invalid embedding indexes in batch")
+                rows = sorted(rows, key=lambda row: row["index"])
+            vectors.extend(row["embedding"] for row in rows)
     return np.ascontiguousarray(vectors, dtype="float32")
