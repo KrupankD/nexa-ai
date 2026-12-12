@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+data/
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.pytest_cache/
+evaluation/run*.json
+.ruff_cache/

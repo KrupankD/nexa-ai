@@ -1,0 +1,2 @@
+Nexa field study handbook
+The Mica team records rainfall every fifteen minutes during the observation period. Measurements are stored in millimetres. Priya reviews the sensor log every Friday.

@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: nexa-api
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: nexa-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: LLM_PROVIDER
+        value: openai
+      - key: MODEL_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

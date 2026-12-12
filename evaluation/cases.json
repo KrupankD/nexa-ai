@@ -1,0 +1,8 @@
+[
+ {"question":"How frequently does Mica record rain?","answer":"Every fifteen minutes.","relevant":["field-notes.txt"]},
+ {"question":"Who checks the sensor log?","answer":"Priya.","relevant":["field-notes.txt"]},
+ {"question":"Where does the Cedar workshop meet?","answer":"Room B12.","relevant":["workshop.txt"]},
+ {"question":"What is the registration deadline?","answer":"14 June.","relevant":["workshop.txt"]},
+ {"question":"What is the workshop ticket price?","answer":"The documents do not specify a ticket price.","relevant":[]},
+ {"question":"Remind me which team I chose.","history":[{"role":"user","content":"I chose the Mica team."},{"role":"assistant","content":"You chose Mica."}],"answer":"The Mica team.","relevant":[]}
+]
